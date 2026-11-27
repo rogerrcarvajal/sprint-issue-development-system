@@ -1,104 +1,92 @@
 ---
 name: sprint-issue-developer
-description: >-
-  Habilidad estandarizada para el análisis, planificación, desarrollo en bucle (looping),
-  verificación de criterios de aceptación y generación de Pull Requests para Issues
-  de Sprints Técnicos de desarrollo de software (Sprint 1, Sprint 2, etc.) en GitHub.
+description: Conduce el análisis, desarrollo en bucle sin errores (looping), verificación de aceptación y creación de Pull Requests con trazabilidad Ref #X para Issues de Sprints técnicos.
 ---
 
-# Sprint Issue Developer Skill
+# Sprint Issue Developer Skill (Metodología Estandarizada de Desarrollo)
 
-Esta Habilidad (Skill) guía al asistente Antigravity en la ejecución autónoma, metódica y disciplinada de cualquier **Issue de Software** perteneciente a un **Sprint Técnico** (`S<Sprint>-<Nro>` o `#<ID>`), garantizando una trazabilidad del 100%, cumplimiento de criterios de aceptación (Definition of Done), desarrollo en bucle (looping) con cero errores y preparación/envío de Pull Requests con trazabilidad rigurosa.
+Esta habilidad guía al asistente Antigravity y a los agentes de ingeniería en la ejecución autónoma pero disciplinada de cualquier **Issue de Software** perteneciente a un **Sprint Técnico** (`S<Sprint>-<Nro>`), garantizando 100% de trazabilidad, criterios de aceptación validados, desarrollo en bucle sin errores y envío de Pull Requests sin palabras clave de auto-cierre indebido (`Ref #X`).
 
 ---
 
-## 📌 Flujo de Trabajo Operativo en 6 Etapas
+## Cuándo usar este skill (Triggers)
+
+- Al recibir un Issue de desarrollo asignado a un Sprint técnico (ej. `S1-01`, `S2-03`).
+- Cuando se deba ejecutar un flujo completo de implementación con pruebas automáticas y entrega vía GitHub MCP.
+- Cuando el usuario solicite: *"Desarrolla el Issue X del Sprint Y"*, *"Implementa el requerimiento con la metodología de sprint"*, o *"Abre un PR para el Issue #N con trazabilidad"*.
+
+---
+
+## Inputs necesarios
+
+- Identificador y título del Issue: `S<Sprint>-<Nro> - <Título>`.
+- Carpeta de recursos del Sprint o especificaciones del requerimiento.
+- Criterios de aceptación técnicos y funcionales.
+- Repositorio Git limpio en rama `main`.
+
+---
+
+## 🧭 Flujo de Trabajo Operativo en 4 Fases (Plan → Validar → Ejecutar → Revisar)
 
 ```mermaid
 graph TD
-    A["1. Descubrimiento & Parámetros"] --> B["2. Extracción & Análisis del Issue"]
-    B --> C["3. Planificación (Planning Mode)"]
-    C -->|Aprobación Explícita| D["4. Bucle de Desarrollo (Looping & TDD)"]
-    D --> E["5. Matriz de Trazabilidad & Reglas de Vinculación"]
-    E --> F["6. Validación de Pruebas, Push & Pull Request"]
+    A["1. Descubrimiento & Análisis"] --> B["2. Planificación Formal (/plan)"]
+    B -->|Aprobación Explícita| C["3. Bucle de Desarrollo (Looping a 0 Fallos)"]
+    C --> D["4. Verificación, Push & PR en GitHub"]
 ```
 
----
+### Fase 1: Descubrimiento y Análisis de Requerimientos
+1. Identificar la ruta de trabajo (`Cwd`) y los recursos del Sprint.
+2. Extraer del Issue: Objetivo principal, actividades, entregables y criterios de aceptación.
+3. Verificar el estado de los Issues antecedentes en el Sprint (`Merged` vs `PR Abierto`).
+4. Sincronizar rama base: `git checkout main` y `git pull origin main`.
 
-## 🛠️ Detalle de las Etapas de Desarrollo
+### Fase 2: Planificación Formal (Planning Mode)
+1. Generar el documento `implementation_plan.md` en artefactos con `request_feedback = true` y `user_facing = true`.
+2. Incluir: objetivos, trazabilidad previa, cambios en código/documentación y plan de pruebas.
+3. **Detener la ejecución y esperar la aprobación explícita del usuario** antes de escribir código o crear ramas.
 
-### Etapa 1: Descubrimiento de Parámetros y Estado del Entorno
-Al recibir una solicitud para desarrollar un Issue, el agente debe:
-1. **Identificar la Ruta del Repositorio Local:**
-   - Confirmar el directorio de trabajo actual (`Cwd`) o solicitarlo si difiere.
-2. **Identificar la Fuente de Requerimientos del Issue:**
-   - URL del Issue en GitHub, imagen/captura, documento PDF o archivo de backlog del Sprint.
-3. **Verificar Estado de Issues Antecedentes:**
-   - Comprobar la trazabilidad de los Issues anteriores en el Sprint (`S<X>-01` al `S<X>-<N-1>`).
-   - Distinguir claramente entre los que están **Aprobados (Merged)** y los que se encuentran **Pendientes de validación final (PR Abierto)**.
-4. **Sincronización Git Limpia:**
-   - Verificar la rama base (`main` o `develop`):
-     ```bash
-     git checkout main
-     git pull origin main
-     ```
+### Fase 3: Bucle de Desarrollo y Autocorrección (Looping)
+1. Crear rama de feature: `git checkout -b feature/s<X>-<Y>-<nombre_issue>`.
+2. Desarrollar modularmente manteniendo consistencia 1:1 entre código, base de datos y diagramas.
+3. **Bucle de Autocorrección (Looping)**:
+   - Ante cualquier error de sintaxis, importación o falla en tests: leer logs completos, subsanar la causa raíz y re-ejecutar hasta lograr **0 fallos**.
 
----
-
-### Etapa 2: Análisis Estructurado de Requerimientos (Definition of Done)
-Extraer y documentar explícitamente:
-- **Identificador e Hito:** `S<Sprint>-<Nro> - <Título>` o `Issue #<ID> - <Título>`.
-- **Objetivo Principal:** El propósito técnico o funcional a alcanzar.
-- **Actividades Clave:** Lista secuencial de tareas técnicas a desarrollar.
-- **Entregables:** Módulos de código fuente, esquemas de bases de datos, documentación en `docs/` y suites de pruebas en `tests/`.
-- **Criterios de Aceptación (DoD):** Condiciones cuantitativas o cualitativas obligatorias para dar por aceptado el trabajo.
+### Fase 4: Verificación, Push y Pull Request
+1. Ejecutar la suite completa de pruebas (`pytest`, `npm test`, etc.).
+2. Commit acotado bajo Conventional Commits incluyendo siempre **`Ref #<Nro>`**.
+   - **Regla estricta:** NUNCA usar palabras de auto-cierre (`Closes #X` / `Fixes #X`).
+3. Push a GitHub: `git push -u origin feature/s<X>-<Y>-<nombre_issue>`.
+4. Abrir Pull Request mediante GitHub MCP detallando entregables, criterios cumplidos y CI 🟢.
 
 ---
 
-### Etapa 3: Planificación Formal (Planning Mode)
-1. Generar o actualizar el documento `implementation_plan.md` en el directorio de artefactos con `request_feedback = true` y `user_facing = true`.
-2. Incluir:
-   - Resumen del objetivo y entregables.
-   - Matriz de trazabilidad y dependencias con issues previos.
-   - Cambios propuestos en código y documentación (diffs previstos).
-   - Plan de verificación automatizado y manual.
-3. **Detener la ejecución y esperar la aprobación explícita del usuario** antes de realizar cambios en código o crear ramas Git.
+## 🎚️ Niveles de Libertad Operativa
+
+- **Nivel de Libertad**: **Baja Libertad (Rigor Estricto / Pasos Exactos)**.
+- Se debe respetar obligatoriamente el no auto-cierre (`Ref #X`), la aprobación previa del plan antes de modificar código y la verificación de 0 fallos antes de abrir el PR.
 
 ---
 
-### Etapa 4: Bucle de Desarrollo Incremental (Looping & TDD)
-Una vez aprobado el plan:
-1. **Creación de Rama Git:**
-   - Funcionalidades: `feature/issue-<ID>-<slug>` o `feature/s<X>-<Y>-<slug>`.
-   - Correcciones: `fix/issue-<ID>-<slug>`.
-2. **Desarrollo Modular:**
-   - Inspeccionar los módulos existentes en el repositorio antes de implementar nuevas utilidades.
-   - Mantener consistencia de nomenclatura 1:1 entre código, bases de datos y diagramas.
-3. **Bucle de Autocorrección (Looping):**
-   - Si se presenta un error de sintaxis, importación o falla en una prueba:
-     - Leer los logs completos del error.
-     - Corregir el origen exacto del fallo en el código fuente.
-     - Re-ejecutar las pruebas hasta lograr **0 fallos**.
+## 📏 Reglas Locales del Repositorio (Precedencia y Control de PR)
+
+- Las convenciones del repositorio destino (`AGENTS.md`, `.agents/` propio) **PREVALECEN** sobre las reglas globales del entorno; el stack existente no se migra ni se reestructura sin un issue aprobado. Detalle: [references/05-precedencia-repo-equipo.md](references/05-precedencia-repo-equipo.md).
+- Los agentes **NUNCA** ejecutan `git push` hacia `main` ni hacen merge de Pull Requests; el merge a `main` lo realiza únicamente la persona reseñadora designada del proyecto (en la maestría: la profesora).
+- El Pull Request cita el issue con `Ref #N` (nunca `Closes`/`Fixes`), describe cómo cumple cada criterio de aceptación y adjunta evidencia de la suite de pruebas en verde. Detalle: [references/06-control-push-merge-github.md](references/06-control-push-merge-github.md).
 
 ---
 
-### Etapa 5: Matriz de Trazabilidad y Reglas de Vinculación
-1. Actualizar la matriz de trazabilidad en la documentación del proyecto (`docs/` o README del Sprint).
-2. **Reglas de Vinculación de Issues:**
-   - Por defecto en entornos de revisión estricta o académica: utilizar **`Ref #<ID>`** o **`Referencia: Issue #<ID>`** en commits y descripción del PR para evitar cierres automáticos prematuros.
-   - Si el proyecto utiliza auto-cierre continuo: utilizar **`Closes #<ID>`** o **`Fixes #<ID>`**.
+## 📋 Mini Checklist Operativo
+
+- [ ] ¿Se extrajeron los criterios de aceptación completos del Issue?
+- [ ] ¿El usuario aprobó formalmente el `implementation_plan.md`?
+- [ ] ¿La suite de pruebas pasó con 0 errores?
+- [ ] ¿Se utilizó `Ref #<Nro>` en vez de palabras clave de cierre automático?
+- [ ] ¿El Pull Request fue creado y verificado con GitHub MCP?
 
 ---
 
-### Etapa 6: Verificación de Pruebas, Push y Pull Request en GitHub
-1. **Ejecutar Suite Completa de Pruebas y Linters:**
-   - Validar que todas las pruebas automatizadas pasen al 100%.
-2. **Commit Acotado y Semántico:**
-   - Mensajes bajo estándar Conventional Commits: `feat(...)`, `fix(...)`, `docs(...)`, `test(...)`.
-3. **Push a GitHub:**
-   ```bash
-   git push -u origin <nombre-rama>
-   ```
-4. **Crear Pull Request en GitHub:**
-   - Título estandarizado: `<tipo>(<modulo>): <Descripción> [Ref #<ID>]`.
-   - Descripción con resumen de cambios, checklist de criterios de aceptación verificados y estado de integración continua (CI).
+## ⚠️ Manejo de Errores y Correcciones
+
+- Si fallan las pruebas unitarias: pausar, analizar el trace de error, corregir el archivo fuente específico y re-ejecutar. No ignorar pruebas fallidas ni comentar asserts.
+- Si hay discrepancia entre la rama actual y `main`, solicitar resolución de merge o rebase al usuario antes de proceder.
