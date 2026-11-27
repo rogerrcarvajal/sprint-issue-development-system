@@ -6,6 +6,8 @@
 [![Status](https://img.shields.io/badge/Status-Production%20Ready-brightgreen.svg)]()
 
 > Sistema estandarizado, modular y reutilizable para el análisis, desarrollo, verificación en bucle (looping) y entrega continua de **GitHub Issues en Sprints Técnicos** usando **Google Antigravity** e integraciones con **GitHub MCP**.
+>
+> 🎯 **Probado en terreno:** nació de **27 issues reales** atendidos y entregados como Pull Requests aprobados durante la M.Sc. en Tecnologías de la Información (LUZ), con revisión docente manual en cada entrega.
 
 ---
 
